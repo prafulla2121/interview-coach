@@ -1,0 +1,64 @@
+{
+  "model": "Gemini Live (livekit-plugins-google default realtime model)",
+  "mode": "in-process harness, text in, audio out; answer sent -> agent starts speaking",
+  "ran_at": "2026-12-29T19:07:03Z",
+  "turns": 10,
+  "measured": 10,
+  "p50_s": 1.853,
+  "p90_s": 2.783,
+  "mean_s": 1.975,
+  "min_s": 1.458,
+  "max_s": 2.783,
+  "rows": [
+    {
+      "turn": 1,
+      "reply_latency_s": 2.783,
+      "turn_wall_s": 20.8
+    },
+    {
+      "turn": 2,
+      "reply_latency_s": 1.655,
+      "turn_wall_s": 9.4
+    },
+    {
+      "turn": 3,
+      "reply_latency_s": 2.46,
+      "turn_wall_s": 11.9
+    },
+    {
+      "turn": 4,
+      "reply_latency_s": 1.873,
+      "turn_wall_s": 12.0
+    },
+    {
+      "turn": 5,
+      "reply_latency_s": 1.833,
+      "turn_wall_s": 11.9
+    },
+    {
+      "turn": 6,
+      "reply_latency_s": 1.458,
+      "turn_wall_s": 9.3
+    },
+    {
+      "turn": 7,
+      "reply_latency_s": 2.246,
+      "turn_wall_s": 10.7
+    },
+    {
+      "turn": 8,
+      "reply_latency_s": 1.62,
+      "turn_wall_s": 9.2
+    },
+    {
+      "turn": 9,
+      "reply_latency_s": 2.067,
+      "turn_wall_s": 13.7
+    },
+    {
+      "turn": 10,
+      "reply_latency_s": 1.755,
+      "turn_wall_s": 2.8
+    }
+  ]
+}
