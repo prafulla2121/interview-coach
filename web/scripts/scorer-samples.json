@@ -1,0 +1,110 @@
+{
+  "note": "Reference marks were written by the builder (an AI coding agent), not by a human interviewer. Re-grade them yourself before trusting the agreement numbers. Marks: clarity, depth, correctness, examples, each 1-5.",
+  "samples": [
+    {
+      "id": "genai-strong-rag",
+      "role": "genai",
+      "question": "Your RAG system retrieves the right chunk but the model still answers wrongly. What could be going on, and how do you check?",
+      "answer": "First I'd confirm the chunk really reaches the prompt, so I log the exact final prompt for that request. Common causes: the right chunk is there but buried among nine other chunks, so the model picks a wrong one — lost in the middle. Or the prompt doesn't tell the model to answer only from context, so it falls back on its own knowledge. Or the chunk is cut mid-table, so the number is separated from its label. In my last project, an HR policy bot, leave balances were wrong because tables were split across chunks; we switched to table-aware chunking and re-ranked with a cross-encoder, and answer accuracy on our 80-question test set went from 71 to 89 percent.",
+      "ref": { "clarity": 5, "depth": 5, "correctness": 5, "examples": 5 }
+    },
+    {
+      "id": "genai-medium-eval",
+      "role": "genai",
+      "question": "How would you evaluate an LLM feature before shipping it? What would your test set and metrics look like?",
+      "answer": "I would make a test set of questions and expected answers, maybe fifty of them, and run the model on it. Then I would check accuracy, and maybe use another LLM as a judge to compare the answer with the expected one. I would also check latency.",
+      "ref": { "clarity": 4, "depth": 3, "correctness": 4, "examples": 2 }
+    },
+    {
+      "id": "genai-weak-finetune",
+      "role": "genai",
+      "question": "Explain the difference between fine-tuning, prompt engineering and retrieval. When would you pick each one?",
+      "answer": "Fine-tuning is basically training the model, prompt engineering is writing prompts. Retrieval is also kind of like fine-tuning but with documents. I think fine-tuning is always best if you have the budget because the model learns everything.",
+      "ref": { "clarity": 3, "depth": 1, "correctness": 1, "examples": 1 }
+    },
+    {
+      "id": "genai-dontknow",
+      "role": "genai",
+      "question": "How do embeddings work, and how would you pick an embedding model for Hindi and English mixed text?",
+      "answer": "Sorry, I am not sure about this one. I haven't worked with embeddings.",
+      "ref": { "clarity": 1, "depth": 1, "correctness": 1, "examples": 1 }
+    },
+    {
+      "id": "fde-strong-debug",
+      "role": "fde",
+      "question": "A customer says our AI assistant gives wrong answers about their own documents. Walk me through how you would debug that on a call with them.",
+      "answer": "I'd ask them to share two or three exact questions with the wrong answers, so we debug real cases, not a feeling. Then on the call I check three things in order: was the document ingested at all, did retrieval return the right passage, and did the model use it. Ingestion problems are the most common with customers — scanned PDFs without OCR, or files over the size limit that silently failed. I'd tell them honestly what I found and give a date for the fix. At a logistics client last year, it turned out their SharePoint sync had stopped three weeks earlier, so the bot was answering from old rate cards.",
+      "ref": { "clarity": 5, "depth": 5, "correctness": 5, "examples": 5 }
+    },
+    {
+      "id": "fde-rambling",
+      "role": "fde",
+      "question": "Tell me about a technical disagreement you had with a customer or a manager. What happened and what did you learn?",
+      "answer": "So yeah, there was this one time, in my internship, we had this, like, discussion, it was about the database, or actually maybe the API, and my manager wanted something and I wanted something else, and we talked about it a lot, and there were many meetings and then in the end I think we did his way, or a mix, I don't fully remember, but I learned that communication is really important in teams.",
+      "ref": { "clarity": 1, "depth": 1, "correctness": 2, "examples": 2 }
+    },
+    {
+      "id": "fde-medium-poc",
+      "role": "fde",
+      "question": "You have two weeks to get a proof of concept live inside a bank's network with no internet access. What questions do you ask on day one?",
+      "answer": "I would ask what hardware they have, especially GPUs, since we can't call cloud APIs, so we need a local model. I'd ask who approves software installs and how long security review takes. And I'd ask what one use case they want to see working at the end of two weeks.",
+      "ref": { "clarity": 5, "depth": 3, "correctness": 5, "examples": 2 }
+    },
+    {
+      "id": "ml-strong-imbalance",
+      "role": "ml",
+      "question": "How do you handle a heavily imbalanced dataset, for example fraud detection with one percent positives?",
+      "answer": "First, stop looking at accuracy, since predicting 'not fraud' always gives 99 percent. I'd use precision-recall AUC and recall at a fixed precision the business can afford to review. Then options: class weights in the loss, which is my default with gradient boosting; undersampling the majority class for faster training; or SMOTE, though it can create unrealistic fraud rows. Split by time, not randomly, since fraud patterns drift. In a credit card project on the Kaggle dataset, class weights in LightGBM got recall at 90 percent precision from 0.62 to 0.78.",
+      "ref": { "clarity": 5, "depth": 5, "correctness": 5, "examples": 4 }
+    },
+    {
+      "id": "ml-wrong-confident",
+      "role": "ml",
+      "question": "Explain precision, recall and F1. When would you optimise for recall over precision?",
+      "answer": "Precision is how many of the actual positives we found, and recall is how many of our predictions were correct. F1 is the average of the two. You optimise recall when false positives are expensive, like spam filters where you don't want to lose real emails.",
+      "ref": { "clarity": 4, "depth": 2, "correctness": 1, "examples": 2 }
+    },
+    {
+      "id": "ml-medium-overfit",
+      "role": "ml",
+      "question": "What is overfitting, and what are three ways you would reduce it?",
+      "answer": "Overfitting is when the model does well on training data but badly on new data, because it memorised noise. To reduce it, you can use regularisation like L2 or dropout, get more data, or use early stopping when validation loss starts going up.",
+      "ref": { "clarity": 5, "depth": 3, "correctness": 5, "examples": 1 }
+    },
+    {
+      "id": "ml-short",
+      "role": "ml",
+      "question": "What is data leakage? Give an example of how it can sneak into a project.",
+      "answer": "When test data leaks into training.",
+      "ref": { "clarity": 3, "depth": 1, "correctness": 3, "examples": 1 }
+    },
+    {
+      "id": "mlops-strong-drift",
+      "role": "mlops",
+      "question": "What is model drift, and how would you detect it in production?",
+      "answer": "Two kinds: data drift, where input distributions change, and concept drift, where the relationship between inputs and the label changes. For data drift I'd log features and compare a daily window with the training distribution using PSI or KS tests, alerting above a threshold like PSI 0.2. Concept drift needs labels, which often arrive late, so I track the business metric and delayed-label accuracy, and use prediction distribution as an early proxy. At my internship, a demand-forecast model drifted after a festival sale changed order patterns; a PSI alert on basket size caught it four days before the weekly accuracy report did.",
+      "ref": { "clarity": 5, "depth": 5, "correctness": 5, "examples": 5 }
+    },
+    {
+      "id": "mlops-medium-deploy",
+      "role": "mlops",
+      "question": "How would you take a model from a data scientist's notebook to a production API? Walk me through the steps.",
+      "answer": "I'd move the code from the notebook into a Python package with a predict function, save the model with something like MLflow, wrap it in FastAPI, put it in a Docker image and deploy it on Kubernetes or a cloud service. Then add some monitoring.",
+      "ref": { "clarity": 4, "depth": 3, "correctness": 4, "examples": 2 }
+    },
+    {
+      "id": "mlops-weak-docker",
+      "role": "mlops",
+      "question": "Docker and Kubernetes: why do ML teams use them, and what problems have you hit with them?",
+      "answer": "Docker is a virtual machine for running code and Kubernetes is like a bigger Docker. Teams use them because everybody uses them nowadays. I have not had problems.",
+      "ref": { "clarity": 3, "depth": 1, "correctness": 1, "examples": 1 }
+    },
+    {
+      "id": "mlops-strong-rollout",
+      "role": "mlops",
+      "question": "How would you roll out a new model version safely? Explain canary or shadow deployments.",
+      "answer": "Shadow first: the new model gets a copy of live traffic but its answers aren't used, so I can compare outputs and latency with zero user risk. Then a canary: send five percent of real traffic to it, watch error rate, p95 latency and the business metric, and widen to 25, 50, 100 percent if it holds. Keep the old version running so rollback is one config change. The catch is that shadow needs double compute, and canary needs enough traffic to see a difference.",
+      "ref": { "clarity": 5, "depth": 5, "correctness": 5, "examples": 3 }
+    }
+  ]
+}
