@@ -6,6 +6,8 @@ import {
   RoomConfiguration,
   type VideoGrant,
 } from 'livekit-server-sdk';
+import { clientIp, takeDaily } from '@/lib/limit';
+import { isRoleId } from '@/lib/roles';
 
 type ConnectionDetails = {
   serverUrl: string;
@@ -14,107 +16,82 @@ type ConnectionDetails = {
   participantToken: string;
 };
 
-// NOTE: you are expected to define the following environment variables in `.env.local`:
 const API_KEY = process.env.LIVEKIT_API_KEY;
 const API_SECRET = process.env.LIVEKIT_API_SECRET;
 const LIVEKIT_URL = process.env.LIVEKIT_URL;
+const AGENT_NAME = process.env.AGENT_NAME || 'interview-coach';
+// Calls are capped at 12 minutes by the agent, so 3 a day keeps one visitor under ~36 free minutes.
+const DAILY_LIMIT = Number(process.env.TOKEN_DAILY_LIMIT || 3);
 
-// The agent that a client can dispatch. Leave blank for automatic dispatch.
-const AGENT_NAME = process.env.AGENT_NAME;
-
-// don't cache the results
 export const revalidate = 0;
 
 export async function POST(req: Request) {
-  // make an exception for the vercel preview environment
-  if (process.env.NODE_ENV !== 'development' && process.env.IS_VERCEL_PREVIEW !== 'true') {
-    throw new Error(
-      'THIS API ROUTE IS INSECURE. DO NOT USE THIS ROUTE IN PRODUCTION WITHOUT AN AUTHENTICATION LAYER.'
-    );
+  // The upstream starter refuses to run this route in production. We open it up instead,
+  // with a per-IP daily cap, a forced dispatch of our own agent and validated metadata.
+  if (!LIVEKIT_URL || !API_KEY || !API_SECRET) {
+    return new NextResponse('LiveKit is not configured on this server yet.', { status: 500 });
   }
 
+  const body = await req.json().catch(() => undefined);
+  let requested: RoomConfiguration | undefined;
   try {
-    if (LIVEKIT_URL === undefined) {
-      throw new Error('LIVEKIT_URL is not defined');
-    }
-    if (API_KEY === undefined) {
-      throw new Error('LIVEKIT_API_KEY is not defined');
-    }
-    if (API_SECRET === undefined) {
-      throw new Error('LIVEKIT_API_SECRET is not defined');
-    }
-
-    // Parse room config from request body.
-    const body = await req.json().catch(() => undefined);
-    let requestedRoomConfig: RoomConfiguration | undefined;
-    try {
-      requestedRoomConfig = body?.room_config
-        ? RoomConfiguration.fromJson(body.room_config, { ignoreUnknownFields: true })
-        : undefined;
-    } catch {
-      return new NextResponse('Invalid room configuration', { status: 400 });
-    }
-
-    // Validate the room config. Copy only the fields that this app allows.
-    // Don't pass the room config from the request to the token unchanged.
-    const roomConfig = new RoomConfiguration();
-    const agent = requestedRoomConfig?.agents[0];
-    if (agent) {
-      if (!AGENT_NAME || agent.agentName !== AGENT_NAME) {
-        return new NextResponse('Agent not allowed', { status: 400 });
-      }
-      // To allow a deployment, check it against a list of allowed values and set it on the dispatch.
-      if (agent.deployment) {
-        return new NextResponse('Deployment not allowed', { status: 400 });
-      }
-      roomConfig.agents = [
-        new RoomAgentDispatch({
-          agentName: agent.agentName,
-          // The client sets the agent metadata. Handle it as user input in your agent.
-          metadata: agent.metadata,
-        }),
-      ];
-    }
-
-    // Generate participant token
-    const participantName = 'user';
-    const participantIdentity = `voice_assistant_user_${Math.floor(Math.random() * 10_000)}`;
-    const roomName = `voice_assistant_room_${Math.floor(Math.random() * 10_000)}`;
-
-    const participantToken = await createParticipantToken(
-      { identity: participantIdentity, name: participantName },
-      roomName,
-      roomConfig
-    );
-
-    // Return connection details
-    const data: ConnectionDetails = {
-      serverUrl: LIVEKIT_URL,
-      roomName,
-      participantName,
-      participantToken,
-    };
-    const headers = new Headers({
-      'Cache-Control': 'no-store',
-    });
-    return NextResponse.json(data, { headers });
-  } catch (error) {
-    if (error instanceof Error) {
-      console.error(error);
-      return new NextResponse(error.message, { status: 500 });
-    }
+    requested = body?.room_config
+      ? RoomConfiguration.fromJson(body.room_config, { ignoreUnknownFields: true })
+      : undefined;
+  } catch {
+    return new NextResponse('Invalid room configuration', { status: 400 });
   }
+
+  // The browser sends {role, lang} as agent metadata. Rebuild it from allowed values only.
+  let meta: { role?: unknown; lang?: unknown } = {};
+  try {
+    meta = JSON.parse(requested?.agents[0]?.metadata || '{}');
+  } catch {
+    return new NextResponse('Invalid interview settings', { status: 400 });
+  }
+  if (!isRoleId(meta.role)) return new NextResponse('Unknown role', { status: 400 });
+  const lang = meta.lang === 'hi' ? 'hi' : 'en';
+
+  if (!takeDaily('token', clientIp(req), DAILY_LIMIT)) {
+    return new NextResponse(
+      `Daily limit reached: ${DAILY_LIMIT} practice interviews per day from one network. Try again tomorrow, or watch the demo.`,
+      { status: 429 }
+    );
+  }
+
+  const roomConfig = new RoomConfiguration({
+    agents: [
+      new RoomAgentDispatch({
+        agentName: AGENT_NAME,
+        metadata: JSON.stringify({ role: meta.role, lang }),
+      }),
+    ],
+  });
+
+  const id = crypto.randomUUID().slice(0, 8);
+  const roomName = `interview_${meta.role}_${id}`;
+  const participantName = 'candidate';
+  const participantToken = await createParticipantToken(
+    { identity: `candidate_${id}`, name: participantName },
+    roomName,
+    roomConfig
+  );
+
+  const data: ConnectionDetails = {
+    serverUrl: LIVEKIT_URL,
+    roomName,
+    participantName,
+    participantToken,
+  };
+  return NextResponse.json(data, { headers: { 'Cache-Control': 'no-store' } });
 }
 
 function createParticipantToken(
   userInfo: AccessTokenOptions,
   roomName: string,
-  roomConfig: RoomConfiguration | undefined
+  roomConfig: RoomConfiguration
 ): Promise<string> {
-  const at = new AccessToken(API_KEY, API_SECRET, {
-    ...userInfo,
-    ttl: '15m',
-  });
+  const at = new AccessToken(API_KEY, API_SECRET, { ...userInfo, ttl: '15m' });
   const grant: VideoGrant = {
     room: roomName,
     roomJoin: true,
@@ -123,10 +100,6 @@ function createParticipantToken(
     canSubscribe: true,
   };
   at.addGrant(grant);
-
-  if (roomConfig) {
-    at.roomConfig = roomConfig;
-  }
-
+  at.roomConfig = roomConfig;
   return at.toJwt();
 }
