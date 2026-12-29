@@ -1,0 +1,255 @@
+{
+  "model": "gemini-2.5-flash",
+  "ranAt": "2026-12-29T18:50:39.327Z",
+  "samples": 15,
+  "markPairs": 60,
+  "exact": "78%",
+  "within1": "98%",
+  "mae": 0.23,
+  "totalPearson": 0.99,
+  "perCriterion": {
+    "clarity": {
+      "mae": 0.27,
+      "within1": 14
+    },
+    "depth": {
+      "mae": 0.13,
+      "within1": 15
+    },
+    "correctness": {
+      "mae": 0.13,
+      "within1": 15
+    },
+    "examples": {
+      "mae": 0.4,
+      "within1": 15
+    }
+  },
+  "rows": [
+    {
+      "id": "genai-strong-rag",
+      "ref": {
+        "clarity": 5,
+        "depth": 5,
+        "correctness": 5,
+        "examples": 5
+      },
+      "got": {
+        "clarity": 5,
+        "depth": 5,
+        "correctness": 5,
+        "examples": 5
+      }
+    },
+    {
+      "id": "genai-medium-eval",
+      "ref": {
+        "clarity": 4,
+        "depth": 3,
+        "correctness": 4,
+        "examples": 2
+      },
+      "got": {
+        "clarity": 4,
+        "depth": 2,
+        "correctness": 4,
+        "examples": 1
+      }
+    },
+    {
+      "id": "genai-weak-finetune",
+      "ref": {
+        "clarity": 3,
+        "depth": 1,
+        "correctness": 1,
+        "examples": 1
+      },
+      "got": {
+        "clarity": 2,
+        "depth": 1,
+        "correctness": 2,
+        "examples": 1
+      }
+    },
+    {
+      "id": "genai-dontknow",
+      "ref": {
+        "clarity": 1,
+        "depth": 1,
+        "correctness": 1,
+        "examples": 1
+      },
+      "got": {
+        "clarity": 1,
+        "depth": 1,
+        "correctness": 1,
+        "examples": 1
+      }
+    },
+    {
+      "id": "fde-strong-debug",
+      "ref": {
+        "clarity": 5,
+        "depth": 5,
+        "correctness": 5,
+        "examples": 5
+      },
+      "got": {
+        "clarity": 5,
+        "depth": 5,
+        "correctness": 5,
+        "examples": 5
+      }
+    },
+    {
+      "id": "fde-rambling",
+      "ref": {
+        "clarity": 1,
+        "depth": 1,
+        "correctness": 2,
+        "examples": 2
+      },
+      "got": {
+        "clarity": 1,
+        "depth": 1,
+        "correctness": 2,
+        "examples": 1
+      }
+    },
+    {
+      "id": "fde-medium-poc",
+      "ref": {
+        "clarity": 5,
+        "depth": 3,
+        "correctness": 5,
+        "examples": 2
+      },
+      "got": {
+        "clarity": 5,
+        "depth": 3,
+        "correctness": 5,
+        "examples": 1
+      }
+    },
+    {
+      "id": "ml-strong-imbalance",
+      "ref": {
+        "clarity": 5,
+        "depth": 5,
+        "correctness": 5,
+        "examples": 4
+      },
+      "got": {
+        "clarity": 5,
+        "depth": 5,
+        "correctness": 5,
+        "examples": 5
+      }
+    },
+    {
+      "id": "ml-wrong-confident",
+      "ref": {
+        "clarity": 4,
+        "depth": 2,
+        "correctness": 1,
+        "examples": 2
+      },
+      "got": {
+        "clarity": 2,
+        "depth": 1,
+        "correctness": 2,
+        "examples": 1
+      }
+    },
+    {
+      "id": "ml-medium-overfit",
+      "ref": {
+        "clarity": 5,
+        "depth": 3,
+        "correctness": 5,
+        "examples": 1
+      },
+      "got": {
+        "clarity": 5,
+        "depth": 3,
+        "correctness": 5,
+        "examples": 1
+      }
+    },
+    {
+      "id": "ml-short",
+      "ref": {
+        "clarity": 3,
+        "depth": 1,
+        "correctness": 3,
+        "examples": 1
+      },
+      "got": {
+        "clarity": 3,
+        "depth": 1,
+        "correctness": 3,
+        "examples": 1
+      }
+    },
+    {
+      "id": "mlops-strong-drift",
+      "ref": {
+        "clarity": 5,
+        "depth": 5,
+        "correctness": 5,
+        "examples": 5
+      },
+      "got": {
+        "clarity": 5,
+        "depth": 5,
+        "correctness": 5,
+        "examples": 5
+      }
+    },
+    {
+      "id": "mlops-medium-deploy",
+      "ref": {
+        "clarity": 4,
+        "depth": 3,
+        "correctness": 4,
+        "examples": 2
+      },
+      "got": {
+        "clarity": 4,
+        "depth": 3,
+        "correctness": 4,
+        "examples": 1
+      }
+    },
+    {
+      "id": "mlops-weak-docker",
+      "ref": {
+        "clarity": 3,
+        "depth": 1,
+        "correctness": 1,
+        "examples": 1
+      },
+      "got": {
+        "clarity": 2,
+        "depth": 1,
+        "correctness": 1,
+        "examples": 1
+      }
+    },
+    {
+      "id": "mlops-strong-rollout",
+      "ref": {
+        "clarity": 5,
+        "depth": 5,
+        "correctness": 5,
+        "examples": 3
+      },
+      "got": {
+        "clarity": 5,
+        "depth": 5,
+        "correctness": 5,
+        "examples": 3
+      }
+    }
+  ]
+}
