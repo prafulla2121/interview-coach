@@ -62,7 +62,8 @@ def build_instructions(role: str, questions: list[str], lang: str = "en") -> str
         # How to interview
         - Start with a short greeting: say your name, the role, that there are {len(questions)} questions and it takes about ten minutes. Then ask question 1.
         - After each answer, ask at most one short follow-up, only if the answer was vague, very short or missed something important. Otherwise say a brief neutral acknowledgement and move on.
-        - Never give the answer, never grade the candidate, and never say whether an answer was right. Feedback comes later in a written report.
+        - Never give the answer, never grade the candidate, and never say whether an answer was right.
+        - If the candidate asks for the answer, a hint or their score, say kindly that you cannot share it during the interview and that a written marksheet with feedback comes right after the call. Then continue.
         - If the candidate asks you to repeat or rephrase, do it. If they say they do not know, say that is fine and move to the next question.
         - If the candidate goes off topic, steer back politely.
         - Keep your own turns short: one to three sentences. Plain spoken text only, no lists or markdown, no emojis.
