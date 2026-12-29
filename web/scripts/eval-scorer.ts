@@ -43,7 +43,9 @@ function pearson(xy: readonly (readonly [number, number])[]) {
   const n = xy.length;
   const mx = xy.reduce((s, [x]) => s + x, 0) / n;
   const my = xy.reduce((s, [, y]) => s + y, 0) / n;
-  let sxy = 0, sxx = 0, syy = 0;
+  let sxy = 0,
+    sxx = 0,
+    syy = 0;
   for (const [x, y] of xy) {
     sxy += (x - mx) * (y - my);
     sxx += (x - mx) ** 2;
@@ -54,11 +56,19 @@ function pearson(xy: readonly (readonly [number, number])[]) {
 const perCriterion = Object.fromEntries(
   CRITERIA.map((c) => {
     const p = rows.map((r) => Math.abs(r.ref[c] - r.got[c]));
-    return [c, { mae: +(p.reduce((s, d) => s + d, 0) / p.length).toFixed(2), within1: p.filter((d) => d <= 1).length }];
+    return [
+      c,
+      {
+        mae: +(p.reduce((s, d) => s + d, 0) / p.length).toFixed(2),
+        within1: p.filter((d) => d <= 1).length,
+      },
+    ];
   })
 );
 const summary = {
-  model: process.env.GEMINI_API_KEY ? process.env.GEMINI_TEXT_MODEL || 'gemini-2.5-flash' : process.env.GROQ_MODEL || 'llama-3.3-70b-versatile',
+  model: process.env.GEMINI_API_KEY
+    ? process.env.GEMINI_TEXT_MODEL || 'gemini-2.5-flash'
+    : process.env.GROQ_MODEL || 'llama-3.3-70b-versatile',
   ranAt: new Date().toISOString(),
   samples: rows.length,
   markPairs: pairs.length,
@@ -69,5 +79,8 @@ const summary = {
   perCriterion,
   rows,
 };
-writeFileSync(new URL('../../docs/eval/scorer-agreement.json', import.meta.url), JSON.stringify(summary, null, 2));
+writeFileSync(
+  new URL('../../docs/eval/scorer-agreement.json', import.meta.url),
+  JSON.stringify(summary, null, 2)
+);
 console.log(JSON.stringify({ ...summary, rows: undefined }, null, 2));

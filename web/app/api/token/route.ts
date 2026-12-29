@@ -20,8 +20,9 @@ const API_KEY = process.env.LIVEKIT_API_KEY;
 const API_SECRET = process.env.LIVEKIT_API_SECRET;
 const LIVEKIT_URL = process.env.LIVEKIT_URL;
 const AGENT_NAME = process.env.AGENT_NAME || 'interview-coach';
-// Calls are capped at 12 minutes by the agent, so 3 a day keeps one visitor under ~36 free minutes.
-const DAILY_LIMIT = Number(process.env.TOKEN_DAILY_LIMIT || 3);
+// Calls are capped at 12 minutes by the agent. The client may fetch a second token when the
+// agent closes the room, so 6 token requests is about 3 interviews (~36 free minutes) per IP a day.
+const DAILY_LIMIT = Number(process.env.TOKEN_DAILY_LIMIT || 6);
 
 export const revalidate = 0;
 
@@ -54,7 +55,7 @@ export async function POST(req: Request) {
 
   if (!takeDaily('token', clientIp(req), DAILY_LIMIT)) {
     return new NextResponse(
-      `Daily limit reached: ${DAILY_LIMIT} practice interviews per day from one network. Try again tomorrow, or watch the demo.`,
+      'Daily limit reached for practice interviews from your network. Try again tomorrow, or watch the demo and the sample marksheet.',
       { status: 429 }
     );
   }

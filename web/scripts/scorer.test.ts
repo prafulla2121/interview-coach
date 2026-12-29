@@ -23,9 +23,19 @@ test('toReport clamps marks and computes total, max and grade in code', () => {
   const r = toReport(
     {
       answers: [
-        { question: 'Q1', answer: 'a', scores: { clarity: 9, depth: 0, correctness: 3.4, examples: 'x' }, comment: 'c', tip: 't' },
+        {
+          question: 'Q1',
+          answer: 'a',
+          scores: { clarity: 9, depth: 0, correctness: 3.4, examples: 'x' },
+          comment: 'c',
+          tip: 't',
+        },
         { question: '  ', answer: 'skipped' },
-        { question: 'Q2', answer: 'b', scores: { clarity: 5, depth: 5, correctness: 5, examples: 5 } },
+        {
+          question: 'Q2',
+          answer: 'b',
+          scores: { clarity: 5, depth: 5, correctness: 5, examples: 5 },
+        },
       ],
       summary: 's',
       strengths: ['a', 'b', 'c', 'd'],

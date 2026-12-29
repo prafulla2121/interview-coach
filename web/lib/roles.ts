@@ -4,13 +4,15 @@ export const ROLES = {
     title: 'Forward Deployed Engineer',
     short: 'FDE',
     covers: 'Customer debugging, scoping a proof of concept, shipping under changing requirements.',
-    sample: 'A customer says our assistant gives wrong answers about their own documents. How do you debug that on a call?',
+    sample:
+      'A customer says our assistant gives wrong answers about their own documents. How do you debug that on a call?',
   },
   genai: {
     title: 'GenAI Engineer',
     short: 'GenAI',
     covers: 'RAG, evaluation, prompt injection, tool calling, cost and latency.',
-    sample: 'Your RAG system retrieves the right chunk but the model still answers wrongly. What could be going on?',
+    sample:
+      'Your RAG system retrieves the right chunk but the model still answers wrongly. What could be going on?',
   },
   ml: {
     title: 'ML Engineer',
