@@ -87,6 +87,7 @@ Per criterion, mean absolute error: clarity 0.27, depth 0.13, correctness 0.13, 
 - `cd agent && uv run pytest` — 12 tests: question banks, metadata validation (untrusted input), instructions, plus 2 LLM-judged behaviour tests (greets and asks question 1; declines to give answers or scores). The judged tests skip without `GEMINI_API_KEY`.
 - `cd web && node --test scripts/` — scorer input cleaning, mark clamping, totals and grade bands.
 - `agent/smoke_call.py <url>` — joins a real room through `/api/token` and waits for the deployed agent's greeting.
+  Run against the live site on 2026-12-29: token issued, agent joined and greeted ("Hello, I'm Asha and I'll be your interviewer today for the Forward Deployed Engineer role..."). The full first line arrived 20.3 s after connecting; that includes agent dispatch and the whole spoken sentence, since the script waits for the complete transcript.
 
 ## Run locally
 
