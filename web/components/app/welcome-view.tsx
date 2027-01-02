@@ -172,7 +172,7 @@ export function Landing({
       </main>
 
       <footer className="text-muted-foreground mx-4 flex flex-wrap justify-between gap-2 border-t py-6 text-sm sm:mx-8 lg:mx-auto lg:max-w-[60rem]">
-        <span>Built on LiveKit Agents (MIT starters)</span>
+        <span>Voice by LiveKit Agents and Gemini Live</span>
         <a
           href="https://github.com/prafulla2121/interview-coach"
           className="underline underline-offset-4"

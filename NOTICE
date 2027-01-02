@@ -1,0 +1,8 @@
+Interview Coach
+Copyright 2026 Prafulla Purohit
+
+This product includes software from third parties, used under the MIT License:
+  - livekit-examples/agent-starter-react (web/, commit 8387d98)
+  - livekit-examples/agent-starter-python (agent/, commit 2a68550)
+    Copyright (c) 2025 LiveKit, Inc.
+See web/LICENSE and agent/LICENSE for the full text.

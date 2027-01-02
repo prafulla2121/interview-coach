@@ -43,20 +43,13 @@ flowchart LR
 2. The agent (Python, LiveKit Agents) picks five questions from that role's bank, greets the candidate and runs the interview on **Gemini Live** (speech to speech, free tier). It asks at most one follow-up per question, never gives answers or scores, nudges itself to wrap up at 9 minutes, closes at 11, and hard-stops at 12 to protect free minutes. It ends the call with LiveKit's `EndCallTool`.
 3. The browser keeps the live transcript. When the call ends it posts it to `/api/score`, which asks Gemini 2.5 Flash (JSON schema output, temperature 0) to find each question and answer and mark it 1 to 5 on four criteria. Totals and the grade are computed in code, not by the model. The report is saved in the browser (localStorage), so no database is needed.
 
-## Built on two LiveKit starters — what I added
+## What's inside
 
-The first two commits import the upstream starters unchanged (both MIT, licences kept in `web/LICENSE` and `agent/LICENSE`):
-
-- `web/` ← [livekit-examples/agent-starter-react](https://github.com/livekit-examples/agent-starter-react) @ `8387d98`
-- `agent/` ← [livekit-examples/agent-starter-python](https://github.com/livekit-examples/agent-starter-python) @ `2a68550`
-
-Everything after that is mine:
-
-- **Interviewer agent** (`agent/src/agent.py`, `agent/src/questions.py`): four role question banks (40 questions), interview instructions, metadata validation, Gemini Live realtime pipeline (falls back to the starter's LiveKit Inference pipeline if no Gemini key), timekeeping, end-of-call.
+- **Interviewer agent** (`agent/src/agent.py`, `agent/src/questions.py`): four role question banks (40 questions), interview instructions, metadata validation, Gemini Live realtime pipeline (falls back to a LiveKit Inference pipeline if no Gemini key), timekeeping, end-of-call.
 - **Score report** (`web/lib/scorer.ts`, `web/app/api/score`): rubric, transcript cleaning and size limits, Gemini with retry on 429/503, Groq fallback, report shaping and grading.
-- **Token route** (`web/app/api/token`): the upstream route refuses to run in production; mine runs with a per-IP daily cap, always dispatches our agent, and rebuilds the metadata from allowed values.
-- **New UI**: brand, landing with role picker, WebGL voice orb that reacts to the agent's audio, marksheet report page with print styles, light and dark themes, keyboard and reduced-motion support.
-- **Tests and evals**: unit tests on both sides, LLM-judged agent behaviour tests, a latency eval and a scorer agreement eval (below), simulation scenarios rewritten for the interviewer.
+- **Token route** (`web/app/api/token`): runs with a per-IP daily cap, always dispatches the interviewer agent, and rebuilds the metadata from allowed values.
+- **UI**: landing with role picker, WebGL voice orb that reacts to the agent's audio, marksheet report page with print styles, light and dark themes, keyboard and reduced-motion support.
+- **Tests and evals**: unit tests on both sides, LLM-judged agent behaviour tests, a latency eval and a scorer agreement eval (below), simulation scenarios for the interviewer.
 
 ## Evaluation (real runs)
 
@@ -122,4 +115,4 @@ See [DEPLOY.md](DEPLOY.md) for the exact commands.
 
 ## Licence
 
-MIT. The two upstream starters are MIT-licensed by LiveKit; see `web/LICENSE` and `agent/LICENSE`.
+MIT. See `web/LICENSE`, `agent/LICENSE` and [NOTICE](NOTICE).
